@@ -1,0 +1,17 @@
+raw_species_name,standardized_name,scientific_name,category,is_active
+trevally,trevally,Caranx ignobilis,pelagic,true
+big jack,trevally,Caranx ignobilis,pelagic,true
+travely,trevally,Caranx ignobilis,pelagic,true
+grouper,grouper,Epinephelus coioides,demersal,true
+estuary cod,grouper,Epinephelus coioides,demersal,true
+snapper,snapper,Lutjanus campechanus,demersal,true
+red snapper,snapper,Lutjanus campechanus,demersal,true
+mackerel,mackerel,Rastrelliger kanagurta,pelagic,true
+scad,scad,Decapterus macarellus,pelagic,true
+fusilier,fusilier,Caesio cuning,pelagic,true
+octopus,octopus,Octopus vulgaris,cephalopod,true
+squid,squid,Loligo vulgaris,cephalopod,true
+cuttlefish,cuttlefish,Sepia officinalis,cephalopod,true
+prawn,shrimp,Penaeus vannamei,crustacean,true
+shrimp,shrimp,Penaeus vannamei,crustacean,true
+crab,crab,Cancer productus,crustacean,true

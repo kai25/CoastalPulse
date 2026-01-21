@@ -1,0 +1,94 @@
+
+# CoastalPulse dbt Project
+# Analytics transformations for fisheries data
+
+name: 'coastalpulse'
+version: '1.0.0'
+config-version: 2
+
+profile: 'coastalpulse'
+
+model-paths: ["models"]
+analysis-paths: ["analysis"]
+test-paths: ["tests"]
+data-paths: ["data"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  coastalpulse:
+    # Staging: raw data cleaning and standardization
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ["staging"]
+      stg_catch:
+        +description: "Clean, standardized catch data from KoboToolbox"
+      stg_effort:
+        +description: "Cleaned effort data (boats, fisher count, hours)"
+
+    # Intermediate: reusable business logic
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+      +tags: ["intermediate"]
+
+    # Marts: analytics-ready fact and dimension tables
+    marts:
+      +materialized: table
+      +schema: marts
+      +tags: ["marts"]
+
+      dimensions:
+        +schema: marts
+        dim_date:
+          +description: "Calendar dimension table"
+        dim_species:
+          +description: "Species master data with standardized names"
+        dim_village:
+          +description: "Village metadata and coordinates"
+
+      facts:
+        +schema: marts
+        fact_catch_effort:
+          +description: "Joined catch and effort by day/village/method"
+        fact_kpis_daily:
+          +description: "Daily computed KPIs (CPUE, effort, diversity)"
+
+      summary:
+        +schema: marts
+        mart_cpue_daily:
+          +description: "Daily CPUE by species, village, method"
+        mart_kpis_weekly:
+          +description: "Weekly aggregated KPIs ready for dashboards"
+
+vars:
+  # Data quality thresholds
+  cpue_outlier_threshold: 3  # standard deviations
+  effort_missing_threshold: 0.2  # % missing
+  species_standardization_confidence: 0.85
+  
+  # Business logic
+  min_effort_threshold: 0.5  # standardized effort hours
+  significant_change_pct: 0.15  # 15% for anomaly flagging
+
+seeds:
+  coastalpulse:
+    +schema: seed_data
+    species_lookup:
+      +column_types:
+        raw_species_name: varchar
+        standardized_name: varchar
+        scientific_name: varchar
+        category: varchar
+    village_master:
+      +column_types:
+        village_id: int
+        village_name: varchar
+        latitude: numeric
+        longitude: numeric
+

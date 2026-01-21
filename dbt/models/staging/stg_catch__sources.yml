@@ -1,0 +1,63 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw data tables from KoboToolbox ingestion"
+    database: coastalpulse
+    schema: raw
+    tables:
+      - name: raw_catch
+        description: |
+          Daily catch submissions from community fishers.
+          Source: KoboToolbox daily form
+          Refresh: Daily (typically late afternoon)
+        columns:
+          - name: id
+            description: "Unique submission ID"
+            tests:
+              - unique
+              - not_null
+          - name: submission_date
+            description: "Date of fishing activity"
+            tests:
+              - not_null
+          - name: village_name
+            description: "Community/village name"
+            tests:
+              - not_null
+          - name: species_name
+            description: "Local/common species name (may vary, cleaned in staging)"
+          - name: catch_kg
+            description: "Total catch weight in kg"
+            tests:
+              - not_null
+          - name: catch_count
+            description: "Total number of individual fish"
+
+      - name: raw_effort
+        description: |
+          Daily fishing effort data (boats, fishers, hours).
+          Source: KoboToolbox daily form (same as catch, different fields)
+          Refresh: Daily
+        columns:
+          - name: id
+            description: "Unique submission ID"
+            tests:
+              - unique
+              - not_null
+          - name: submission_date
+            description: "Date of fishing activity"
+            tests:
+              - not_null
+          - name: village_name
+            description: "Community/village name"
+            tests:
+              - not_null
+          - name: num_boats
+            description: "Number of fishing boats deployed"
+          - name: num_fishers
+            description: "Total number of fishers"
+          - name: effort_hours
+            description: "Total hours of fishing effort"
+          - name: fishing_method
+            description: "Primary fishing method (e.g., net, line, trap)"

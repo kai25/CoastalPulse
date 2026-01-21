@@ -1,0 +1,6 @@
+village_id,village_name,latitude,longitude,is_active
+1,Village A,8.5234,77.8901,true
+2,Village B,8.5445,77.9234,true
+3,Village C,8.5678,77.9567,true
+4,Village D,8.5890,77.9890,true
+5,Village E,8.6123,78.0123,true

@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: stg_catch
+    description: "Cleaned catch data with standardized species names"
+    columns:
+      - name: id
+        description: "Unique catch submission ID"
+        tests:
+          - unique
+          - not_null
+      - name: submission_date
+        description: "Date of fishing activity"
+        tests:
+          - not_null
+      - name: species_name
+        description: "Standardized species name"
+        tests:
+          - not_null
+      - name: catch_kg
+        description: "Catch weight in kg"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: ["valid"]
+      - name: validation_status
+        description: "Data quality validation result"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["valid"]
+
+  - name: stg_effort
+    description: "Cleaned effort data with standardized units"
+    columns:
+      - name: id
+        description: "Unique effort submission ID"
+        tests:
+          - unique
+          - not_null
+      - name: standardized_effort
+        description: "Effort in standardized fisher-hours"
+        tests:
+          - not_null
+
+  - name: fact_catch_effort
+    description: "Joined fact table of daily catch and effort"
+    columns:
+      - name: submission_date
+        description: "Date of fishing activity"
+        tests:
+          - not_null
+
+  - name: fact_kpis_daily
+    description: "Daily computed KPIs (CPUE, effort, diversity)"
+    columns:
+      - name: submission_date
+        description: "Date of KPI computation"
+        tests:
+          - not_null
+      - name: cpue_kg_per_effort
+        description: "CPUE in kg per standardized effort"
+
+  - name: mart_cpue_daily
+    description: "CPUE metrics for dashboard with dimension context"
+    columns:
+      - name: submission_date
+        description: "Date of fishing"
+        tests:
+          - not_null
+      - name: cpue_kg_per_effort
+        description: "Daily CPUE in kg per effort"
+
+  - name: mart_kpis_weekly
+    description: "Weekly aggregated KPIs for dashboards and insights"
+    columns:
+      - name: year_week
+        description: "ISO year-week identifier"
+        tests:
+          - not_null
+      - name: weekly_cpue_kg_per_effort
+        description: "Weekly CPUE in kg per effort"
+      - name: cpue_pct_change_wow
+        description: "Week-over-week percent change in CPUE"
+        tests:
+          - cpue_change_within_threshold:
+              threshold: 0.50  # flag changes >50%
