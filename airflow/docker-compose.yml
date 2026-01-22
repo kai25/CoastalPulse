@@ -1,0 +1,163 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database (for both Airflow metadata and CoastalPulse data)
+  postgres:
+    image: postgres:15-alpine
+    container_name: coastalpulse_postgres
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+      POSTGRES_INITDB_ARGS: "-c max_connections=200"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./config/init-airflow-db.sql:/docker-entrypoint-initdb.d/init-airflow.sql
+    networks:
+      - coastalpulse
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    labels:
+      - "service=database"
+
+  # Redis (for task queueing)
+  redis:
+    image: redis:7-alpine
+    container_name: coastalpulse_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - coastalpulse
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    labels:
+      - "service=cache"
+
+  # Airflow Webserver (UI on port 8080)
+  airflow-webserver:
+    image: apache/airflow:2.7.2
+    container_name: coastalpulse_airflow_webserver
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      AIRFLOW_HOME: /home/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /home/airflow/dags
+      AIRFLOW__CORE__EXECUTOR: CeleryExecutor
+      AIRFLOW__CELERY__BROKER_URL: redis://redis:6379/0
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://airflow:airflow@postgres:5432/airflow
+      AIRFLOW__CORE__SQL_ALCHEMY_CONN: postgresql://airflow:airflow@postgres:5432/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__UNIT_TEST_MODE: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.default
+      # Logging
+      AIRFLOW__LOGGING__REMOTE_LOGGING: "false"
+      AIRFLOW__LOGGING__DAG_PROCESSOR_MANAGER_LOG_LOCATION: /home/airflow/logs/dag_processor_manager/dag_processor_manager.log
+      # Timezone
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: UTC
+      # dbt integration
+      DBT_PROFILES_DIR: /home/airflow/dbt/profiles
+      DBT_PROJECT_DIR: /home/airflow/dbt
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/home/airflow/dags
+      - ./plugins:/home/airflow/plugins
+      - ./logs:/home/airflow/logs
+      - ./config/airflow.cfg:/home/airflow/airflow.cfg
+      - ../dbt:/home/airflow/dbt:ro  # Read-only mount of dbt project
+    networks:
+      - coastalpulse
+    command: webserver
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    labels:
+      - "service=webserver"
+
+  # Airflow Scheduler
+  airflow-scheduler:
+    image: apache/airflow:2.7.2
+    container_name: coastalpulse_airflow_scheduler
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      AIRFLOW_HOME: /home/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /home/airflow/dags
+      AIRFLOW__CORE__EXECUTOR: CeleryExecutor
+      AIRFLOW__CELERY__BROKER_URL: redis://redis:6379/0
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://airflow:airflow@postgres:5432/airflow
+      AIRFLOW__CORE__SQL_ALCHEMY_CONN: postgresql://airflow:airflow@postgres:5432/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: UTC
+      DBT_PROFILES_DIR: /home/airflow/dbt/profiles
+      DBT_PROJECT_DIR: /home/airflow/dbt
+    volumes:
+      - ./dags:/home/airflow/dags
+      - ./plugins:/home/airflow/plugins
+      - ./logs:/home/airflow/logs
+      - ./config/airflow.cfg:/home/airflow/airflow.cfg
+      - ../dbt:/home/airflow/dbt:ro
+    networks:
+      - coastalpulse
+    command: scheduler
+    labels:
+      - "service=scheduler"
+
+  # Airflow Worker (for parallel task execution)
+  airflow-worker:
+    image: apache/airflow:2.7.2
+    container_name: coastalpulse_airflow_worker
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      AIRFLOW_HOME: /home/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /home/airflow/dags
+      AIRFLOW__CORE__EXECUTOR: CeleryExecutor
+      AIRFLOW__CELERY__BROKER_URL: redis://redis:6379/0
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://airflow:airflow@postgres:5432/airflow
+      AIRFLOW__CORE__SQL_ALCHEMY_CONN: postgresql://airflow:airflow@postgres:5432/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: UTC
+      DBT_PROFILES_DIR: /home/airflow/dbt/profiles
+      DBT_PROJECT_DIR: /home/airflow/dbt
+    volumes:
+      - ./dags:/home/airflow/dags
+      - ./plugins:/home/airflow/plugins
+      - ./logs:/home/airflow/logs
+      - ./config/airflow.cfg:/home/airflow/airflow.cfg
+      - ../dbt:/home/airflow/dbt:ro
+    networks:
+      - coastalpulse
+    command: celery worker --loglevel=info
+    labels:
+      - "service=worker"
+
+networks:
+  coastalpulse:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local

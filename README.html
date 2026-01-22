@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>readme</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="README_files/libs/clipboard/clipboard.min.js"></script>
+<script src="README_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="README_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="README_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="README_files/libs/quarto-html/popper.min.js"></script>
+<script src="README_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="README_files/libs/quarto-html/anchor.min.js"></script>
+<link href="README_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="README_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="README_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="README_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="README_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="coastalpulse" class="level1">
+<h1>CoastalPulse</h1>
+<p><strong>Turning community fisheries data into real-time decisions.</strong></p>
+<p>A Coastal Intelligence Platform for data-driven marine management. CoastalPulse enables coastal NGOs and community fisheries managers to transform scattered data into timely, auditable, actionable insights.</p>
+<hr>
+<section id="the-real-problem-youre-solving" class="level2">
+<h2 class="anchored" data-anchor-id="the-real-problem-youre-solving">🎯 The Real Problem You’re Solving</h2>
+<p><strong>Statement:</strong> “Coastal NGOs and community fisheries managers collect a lot of data, but struggle to turn it into timely, trustworthy decisions.”</p>
+<section id="pain-points-real-relatable" class="level3">
+<h3 class="anchored" data-anchor-id="pain-points-real-relatable">Pain Points (Real &amp; Relatable)</h3>
+<ul>
+<li><strong>Data scattered everywhere:</strong> Excel files, KoboToolbox, WhatsApp photos, printed logs</li>
+<li><strong>No single source of truth:</strong> Conflicting CPUE numbers, unclear effort metrics, closure tracking is manual</li>
+<li><strong>Weeks to insight:</strong> Reports take forever → decisions are reactive, not proactive</li>
+<li><strong>No accountability:</strong> Who edited what? When? Why? Silent overwrites cause trust issues</li>
+<li><strong>Feedback vacuum:</strong> Data collectors never see how their data is used → poor data quality spirals</li>
+<li><strong>Governance blind spot:</strong> No audit trail for compliance or stakeholder transparency</li>
+</ul>
+</section>
+<section id="why-this-matters-to-recruiters" class="level3">
+<h3 class="anchored" data-anchor-id="why-this-matters-to-recruiters">Why This Matters to Recruiters</h3>
+<ul>
+<li>Shows <strong>domain understanding</strong> beyond dashboards</li>
+<li>Demonstrates <strong>stakeholder thinking</strong> (not just technical specs)</li>
+<li>Proves <strong>business impact</strong> (faster decisions = better outcomes for communities)</li>
+<li>Signals you can architect for <strong>data governance</strong>, not just querying</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="mvp-scope-realistic-but-impressive" class="level2">
+<h2 class="anchored" data-anchor-id="mvp-scope-realistic-but-impressive">🛠️ MVP Scope (Realistic But Impressive)</h2>
+<section id="core-features" class="level3">
+<h3 class="anchored" data-anchor-id="core-features">Core Features</h3>
+<p>✅ <strong>Ingest community fisheries + effort data</strong> - Forms via KoboToolbox / Google Forms - Parse, validate, route to staging</p>
+<p>✅ <strong>Clean + standardize into analytics-ready tables</strong> - Normalize species names (fuzzy matching where needed) - Standardize effort units (hours → standardized effort) - Handle outliers &amp; data quality checks</p>
+<p>✅ <strong>Compute decision KPIs</strong> - CPUE (catch per unit effort) by species, village, time period - Effort trends (fishing pressure over time) - Species composition shifts - Mean size / weight trends</p>
+<p>✅ <strong>Interactive dashboards for managers</strong> - Real-time catch overview - Effort &amp; CPUE trends - Species mix over time - Village-level performance</p>
+<p>✅ <strong>Monthly automated insight summaries</strong> - Plain-language AI-generated summaries - Key changes flagged (&gt;15% drops, emergencies) - Actionable recommendations</p>
+<p>✅ <strong>Role-based collaboration</strong> - Viewer: see dashboards only - Editor: submit/edit data - Reviewer: approve submissions - Admin: manage users &amp; settings</p>
+<p>✅ <strong>Data audit trail</strong> - Track who edited what, when, why - Approval workflows (draft → reviewed → approved) - Prevent silent overwrites</p>
+<p><strong>Think:</strong> <em>“A smaller, smarter version of a government fisheries MIS, built for community fisheries.”</em></p>
+<hr>
+</section>
+</section>
+<section id="data-architecture-interview-gold" class="level2">
+<h2 class="anchored" data-anchor-id="data-architecture-interview-gold">📊 Data Architecture (Interview Gold)</h2>
+<section id="data-sources" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources">Data Sources</h3>
+<ul>
+<li><strong>Primary:</strong> KoboToolbox / Google Forms (daily catch + effort submissions)/ Excel uploads</li>
+<li><strong>Optional:</strong> Environmental data (sea surface temp CSV, tidal calendars)</li>
+</ul>
+</section>
+<section id="data-pipeline-end-to-end" class="level3">
+<h3 class="anchored" data-anchor-id="data-pipeline-end-to-end">Data Pipeline (End-to-End)</h3>
+<pre><code>KoboToolbox/Forms
+        ↓
+    Ingestion (Python)
+        ↓
+PostgreSQL (raw_* tables)
+        ↓
+dbt (transformations)
+        ↓
+Analytics tables (fact_* / dim_*)
+        ↓
+API (FastAPI) ← Dashboards, Insights
+        ↓
+Metabase/Power BI</code></pre>
+</section>
+<section id="core-tables-schema" class="level3">
+<h3 class="anchored" data-anchor-id="core-tables-schema">Core Tables (Schema)</h3>
+<p><strong>Raw Layer:</strong> - <code>raw_catch</code> — Daily catch submissions (species, weight, count, village, date) - <code>raw_effort</code> — Effort data (boats, fisher count, hours, methods, date)</p>
+<p><strong>Dimension Layer:</strong> - <code>dim_village</code> — Village metadata (coordinates, manager contact) - <code>dim_species</code> — Species master (local name, scientific name, category) - <code>dim_date</code> — Calendar table (for easier time-based queries)</p>
+<p><strong>Fact Layer:</strong> - <code>fact_catch_effort</code> — Joined catch + effort by day/village/method - <code>fact_kpis_daily</code> — Computed CPUE, effort, diversity metrics - <code>audit_log</code> — Who edited what, when, approval status</p>
+<p><strong>Summary Layer:</strong> - <code>Monthly_kpis</code> — Aggregated metrics ready for dashboards &amp; insights</p>
+</section>
+<section id="dbt-transformations-your-role" class="level3">
+<h3 class="anchored" data-anchor-id="dbt-transformations-your-role">dbt Transformations (Your Role)</h3>
+<ul>
+<li>Standardize effort units (canoes × hours → standardized effort)</li>
+<li>Normalize species names (fuzzy match + manual lookup)</li>
+<li>Create reusable metrics:
+<ul>
+<li>CPUE = kg / standardized_effort</li>
+<li>Effort trend = weekly_sum(effort)</li>
+<li>Species diversity = shannon_entropy(species_catch)</li>
+</ul></li>
+<li>Compute weekly summaries</li>
+<li>Flag anomalies (&gt;15% change, missing data, outliers)</li>
+</ul>
+<p><strong>Why this matters:</strong> This directly aligns with <strong>Analytics Engineer</strong> / <strong>Data Analyst</strong> roles. You’re not just reporting—you’re building reusable, tested transformations.</p>
+<hr>
+</section>
+</section>
+<section id="technically-difficult-features-standout-moments" class="level2">
+<h2 class="anchored" data-anchor-id="technically-difficult-features-standout-moments">🔒 Technically Difficult Features (Standout Moments)</h2>
+<section id="a-data-collaboration-audit-trail" class="level3">
+<h3 class="anchored" data-anchor-id="a-data-collaboration-audit-trail">A) Data Collaboration &amp; Audit Trail</h3>
+<p><strong>What it does:</strong> - Tracks every edit (who, when, what changed, old→new value) - Allows approval workflows (draft → reviewed → approved) - Prevents silent overwrites; conflicts surface for human review - Full rollback capability for erroneous entries</p>
+<p><strong>How to implement:</strong></p>
+<pre><code>Postgres trigger on catch/effort tables
+→ writes to audit_log (row-level change tracking)
+→ Role-based access control (RLS) enforces permissions
+→ Approval workflow:
+   status ∈ {draft, reviewed, approved}
+   Only admins can set status
+   Data consumers only see "approved" rows</code></pre>
+<p><strong>Why recruiters care:</strong> - Shows you understand <strong>data governance</strong> (not just dashboards) - Demonstrates <strong>PostgreSQL triggers</strong> (advanced SQL skill) - Proves you can build <strong>compliance-ready systems</strong> - Real-world requirement for multi-stakeholder platforms</p>
+</section>
+<section id="b-ai-powered-weekly-insight-generator" class="level3">
+<h3 class="anchored" data-anchor-id="b-ai-powered-weekly-insight-generator">B) AI-Powered Weekly Insight Generator</h3>
+<p><strong>What it does:</strong> Auto-generate plain-language summaries: &gt; “CPUE in Village X dropped 18% vs last month, mainly driven by reduced effort in pelagic catches. Recommend checking equipment damage reports.”</p>
+<p><strong>How to implement responsibly:</strong> 1. <strong>Compute insights first</strong> (Python + SQL): - Calculate CPUE change %, effort trend, species shifts - Flag significant changes (&gt;15% threshold) - Identify root causes (effort down? effort stable but catch down?)</p>
+<ol start="2" type="1">
+<li><p><strong>Pass structured data to LLM</strong> (not free-form queries):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>insights <span class="op">=</span> {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"village"</span>: <span class="st">"Village X"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"metric"</span>: <span class="st">"CPUE"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"change_pct"</span>: <span class="op">-</span><span class="dv">18</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"driver"</span>: <span class="st">"reduced_effort"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"context"</span>: <span class="st">"pelagic_catch"</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong>Generate human-readable text only</strong> (no hallucinated data):</p>
+<ul>
+<li>LLM produces interpretable prose</li>
+<li>All numbers come from your computed metrics</li>
+<li>Humans verify before sending to stakeholders</li>
+</ul></li>
+</ol>
+<p><strong>Why recruiters care:</strong> - Shows you can <strong>augment analysts with AI</strong> (trendy + valuable) - Demonstrates <strong>AI literacy</strong> (you know what NOT to do) - Proves <strong>responsible AI</strong> thinking (governance &gt; hype) - Differentiates you from “just threw ChatGPT at it” portfolios</p>
+<hr>
+</section>
+</section>
+<section id="tech-stack-credible-industry-aligned" class="level2">
+<h2 class="anchored" data-anchor-id="tech-stack-credible-industry-aligned">🛠️ Tech Stack (Credible &amp; Industry-Aligned)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 61%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ingestion</strong></td>
+<td>KoboToolbox / Google Forms + custom Python connector</td>
+</tr>
+<tr class="even">
+<td><strong>Storage</strong></td>
+<td>PostgreSQL + PostGIS (spatial village data)</td>
+</tr>
+<tr class="odd">
+<td><strong>Transform</strong></td>
+<td>dbt (data build tool) + SQL</td>
+</tr>
+<tr class="even">
+<td><strong>Orchestration</strong></td>
+<td>Airflow (daily DAGs for pipeline)</td>
+</tr>
+<tr class="odd">
+<td><strong>Analytics</strong></td>
+<td>Python (pandas, statsmodels, scikit-learn)</td>
+</tr>
+<tr class="even">
+<td><strong>API</strong></td>
+<td>FastAPI (serve metrics, insights to dashboards)</td>
+</tr>
+<tr class="odd">
+<td><strong>BI</strong></td>
+<td>Metabase (open-source, lightweight) or Power BI</td>
+</tr>
+<tr class="even">
+<td><strong>Auth</strong></td>
+<td>Supabase Auth or JWT (role-based access)</td>
+</tr>
+<tr class="odd">
+<td><strong>Infrastructure</strong></td>
+<td>Docker + PostgreSQL container + Cloud (AWS/GCP/Heroku)</td>
+</tr>
+<tr class="even">
+<td><strong>Monitoring</strong></td>
+<td>Airflow logs + Sentry for error tracking</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="getting-started" class="level2">
+<h2 class="anchored" data-anchor-id="getting-started">📋 Getting Started</h2>
+<section id="prerequisites" class="level3">
+<h3 class="anchored" data-anchor-id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Python 3.9+</li>
+<li>PostgreSQL 13+</li>
+<li>dbt CLI</li>
+<li>Docker (optional but recommended)</li>
+</ul>
+</section>
+<section id="installation" class="level3">
+<h3 class="anchored" data-anchor-id="installation">Installation</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clone repo</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="op">&lt;</span>repo<span class="op">&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> CoastalPulse</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Set up Python environment</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv venv</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> venv/bin/activate</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Set up dbt</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="ex">dbt</span> deps</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="ex">dbt</span> debug</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Create PostgreSQL database</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="ex">createdb</span> coastalpulse</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Run initial setup</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/setup_db.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+</section>
+<section id="project-structure" class="level2">
+<h2 class="anchored" data-anchor-id="project-structure">📁 Project Structure</h2>
+<pre><code>CoastalPulse/
+├── README.md                    # This file
+├── requirements.txt             # Python dependencies
+├── .env.example                 # Environment variables template
+│
+├── dbt/                         # dbt transformations
+│   ├── dbt_project.yml
+│   ├── models/
+│   │   ├── staging/             # Raw table cleaning
+│   │   ├── marts/               # Analytics-ready tables
+│   │   └── intermediate/        # Reusable logic
+│   ├── macros/                  # dbt functions
+│   └── tests/                   # Data quality tests
+│
+├── scripts/
+│   ├── setup_db.py              # Initial schema setup
+│   ├── ingest_kobo.py           # KoboToolbox ingestion
+│   ├── generate_insights.py     # Weekly insight generator
+│   └── audit_helpers.py         # Audit trail utilities
+│
+├── airflow/                     # Orchestration
+│   ├── dags/
+│   │   ├── daily_pipeline.py    # Main ingestion + transform DAG
+│   │   └── weekly_insights.py   # Insight generation
+│   └── docker-compose.yml
+│
+├── api/                         # FastAPI service
+│   ├── main.py                  # FastAPI app
+│   ├── models.py                # Pydantic schemas
+│   └── crud.py                  # Database queries
+│
+├── dashboards/                  # BI configs (Metabase / Power BI)
+│   └── metabase_dashboards/
+│
+├── raw_data/                    # Sample input data
+├── clean_data/                  # Test outputs
+├── documents/                   # Architecture docs, guides
+└── images/                      # Screenshots, diagrams</code></pre>
+<hr>
+</section>
+<section id="portfolio-pitch-copy-paste-ready" class="level2">
+<h2 class="anchored" data-anchor-id="portfolio-pitch-copy-paste-ready">🎤 Portfolio Pitch (Copy-Paste Ready)</h2>
+<section id="cv-line" class="level3">
+<h3 class="anchored" data-anchor-id="cv-line">CV Line</h3>
+<blockquote class="blockquote">
+<p>Built CoastalPulse, an end-to-end analytics platform using Python, SQL, dbt, Airflow, and Metabase to support data-driven coastal resource management. Implemented collaborative workflows with audit trails, automated weekly insights, and role-based access control for 50+ community fisheries stakeholders.</p>
+</blockquote>
+</section>
+<section id="portfolio-headline" class="level3">
+<h3 class="anchored" data-anchor-id="portfolio-headline">Portfolio Headline</h3>
+<blockquote class="blockquote">
+<p><strong>Turning community fisheries data into real-time decisions.</strong></p>
+</blockquote>
+</section>
+<section id="elevator-pitch" class="level3">
+<h3 class="anchored" data-anchor-id="elevator-pitch">Elevator Pitch</h3>
+<blockquote class="blockquote">
+<p>CoastalPulse is a data platform that helps coastal NGOs and fishing communities convert messy, scattered catch &amp; effort data into actionable insights. It combines data engineering (ETL pipeline, dbt transformations), governance (audit trails, approval workflows), and AI (automated weekly summaries) to enable faster, evidence-based management decisions. Built to show real-world impact: faster closures when stocks decline, better resource allocation, and transparent stakeholder collaboration.</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">📚 Next Steps</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">Set up PostgreSQL schema &amp; sample data</label></li>
+<li><label><input type="checkbox">Build dbt models for CPUE &amp; KPI computation</label></li>
+<li><label><input type="checkbox">Implement audit trail with PostgreSQL triggers</label></li>
+<li><label><input type="checkbox">Create FastAPI endpoints for dashboards</label></li>
+<li><label><input type="checkbox">Build Metabase dashboards</label></li>
+<li><label><input type="checkbox">Implement weekly insight generator</label></li>
+<li><label><input type="checkbox">Set up Airflow orchestration</label></li>
+<li><label><input type="checkbox">Add role-based access control (RBAC)</label></li>
+<li><label><input type="checkbox">Deploy to cloud infrastructure</label></li>
+</ul>
+<hr>
+</section>
+<section id="documentation" class="level2">
+<h2 class="anchored" data-anchor-id="documentation">📖 Documentation</h2>
+<p>See <code>documents/</code> folder for: - Architecture diagrams (data flow, ER model) - dbt style guide &amp; conventions - SQL audit trail implementation guide - API documentation - Dashboard setup guide</p>
+<hr>
+</section>
+<section id="contributing" class="level2">
+<h2 class="anchored" data-anchor-id="contributing">🤝 Contributing</h2>
+<p>This is a portfolio project. Contributions welcome for feedback &amp; improvements!</p>
+<hr>
+</section>
+<section id="license" class="level2">
+<h2 class="anchored" data-anchor-id="license">📝 License</h2>
+<p>MIT License</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
